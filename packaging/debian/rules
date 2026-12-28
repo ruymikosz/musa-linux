@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+# Esqueleto para PPA/Debian — revisar antes de qualquer publicação.
+%:
+	dh $@
+
+override_dh_auto_build:
+	npm install --no-audit --no-fund
+	npx electron-builder --linux dir
+
+override_dh_auto_install:
+	install -dm755 debian/musa-linux/opt/musa-linux
+	cp -a dist/linux-unpacked/. debian/musa-linux/opt/musa-linux/
+	install -dm755 debian/musa-linux/usr/bin
+	ln -s /opt/musa-linux/musa-linux debian/musa-linux/usr/bin/musa-linux
+	install -Dm644 packaging/musa-linux.desktop \
+		debian/musa-linux/usr/share/applications/musa-linux.desktop
+	install -Dm644 build/icon.png \
+		debian/musa-linux/usr/share/icons/hicolor/512x512/apps/musa-linux.png

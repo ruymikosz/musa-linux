@@ -1,0 +1,6 @@
+musa-linux (0.1.0-1) noble; urgency=medium
+
+  * Protótipo inicial: janela própria para muse.ai, bandeja, atalho
+    global, zoom, tela cheia e tela Sobre com aviso de cliente não oficial.
+
+ -- Ruy e Musa <contato@exemplo.invalid>  Mon, 28 Dec 2026 11:00:00 -0300

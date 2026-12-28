@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Musa para Linux
+GenericName=Cliente não oficial para o Muse
+Comment=Abre o Muse oficial (muse.ai) em janela própria. Cliente não oficial, não é produto da Meta.
+Exec=musa-linux %U
+Icon=musa-linux
+Terminal=false
+Categories=Network;Chat;
+StartupWMClass=Musa para Linux

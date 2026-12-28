@@ -1,0 +1,56 @@
+{
+  "author": "Ruy e Musa",
+  "build": {
+    "appId": "br.musa.linux",
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libasound2"
+      ]
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Network;Chat",
+      "description": "Cliente/lançador NÃO oficial, gratuito e de código aberto, que abre o site oficial do Muse (https://muse.ai) em janela própria, com bandeja, atalho global, zoom e tela cheia. Não é um produto da Meta; o login acontece na página oficial.",
+      "icon": "build/icon.png",
+      "maintainer": "Ruy e Musa",
+      "synopsis": "Cliente não oficial para o Muse (muse.ai)",
+      "target": [
+        "AppImage",
+        "deb",
+        "pacman"
+      ]
+    },
+    "pacman": {
+      "depends": [
+        "gtk3",
+        "nss",
+        "alsa-lib"
+      ]
+    },
+    "productName": "Musa para Linux"
+  },
+  "description": "Musa para Linux — cliente/lançador NÃO oficial que abre o Muse oficial (muse.ai) em janela própria",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "homepage": "https://muse.ai",
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "musa-linux",
+  "scripts": {
+    "dist": "electron-builder --linux AppImage deb && ./scripts/make-pacman-pkg.sh",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:pacman": "electron-builder --linux dir && ./scripts/make-pacman-pkg.sh",
+    "start": "electron .",
+    "test": "node --test test/url-policy.test.js"
+  },
+  "version": "0.1.0"
+}

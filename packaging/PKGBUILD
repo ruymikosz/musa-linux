@@ -1,0 +1,35 @@
+# Maintainer: Ruy e Musa
+# Musa para Linux — cliente/lançador NÃO oficial para o Muse (muse.ai).
+# Não é produto da Meta. Pronto para revisão/AUR; nada publicado ainda.
+pkgname=musa-linux
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Cliente não oficial para o Muse (muse.ai) em janela própria"
+arch=('x86_64')
+url="https://muse.ai"
+license=('MIT')
+depends=('gtk3' 'nss' 'alsa-lib')
+makedepends=('nodejs' 'npm')
+# Para publicação no AUR, trocar a fonte local pelo tarball da release e
+# preencher sha256sums com o hash real. No protótipo, compila da árvore local.
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  npm install --no-audit --no-fund
+  npx electron-builder --linux dir
+}
+
+package() {
+  cd "$startdir/.."
+  install -dm755 "$pkgdir/opt/musa-linux"
+  cp -a dist/linux-unpacked/. "$pkgdir/opt/musa-linux/"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /opt/musa-linux/musa-linux "$pkgdir/usr/bin/musa-linux"
+  install -Dm644 packaging/musa-linux.desktop \
+    "$pkgdir/usr/share/applications/musa-linux.desktop"
+  install -Dm644 build/icon.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/musa-linux.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
